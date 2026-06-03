@@ -14,6 +14,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import DeleteContactButton from '../DeleteContactButton';
+import { brand } from '@/lib/brand';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Contact {
@@ -88,7 +89,7 @@ function EmailModal({ result, onClose }: { result: EmailResult; onClose: () => v
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-lg bg-card rounded-t-3xl shadow-2xl animate-in slide-in-from-bottom duration-300 flex flex-col"
+        className="w-full max-w-lg liquid-glass-strong rounded-t-3xl animate-in slide-in-from-bottom duration-300 flex flex-col"
         style={{ maxHeight: '82vh' }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -332,9 +333,9 @@ export default function ContactDetailClient({ contact: initialContact }: { conta
         )}
 
         {/* ── Profile Card ── */}
-        <Card className="border-t-4 border-t-magenta shadow-card">
+        <Card>
           <CardContent className="pt-6 flex flex-col items-center text-center">
-            <div className="w-20 h-20 rounded-full bg-card-fill flex items-center justify-center text-primary font-bold text-2xl mb-4 shadow-sm">
+            <div className="w-20 h-20 rounded-full bg-card-fill flex items-center justify-center text-white font-semibold text-2xl mb-4">
               {initials}
             </div>
 
@@ -376,8 +377,8 @@ export default function ContactDetailClient({ contact: initialContact }: { conta
               </div>
             ) : (
               <>
-                <h1 className="text-2xl font-bold text-primary">{displayName}</h1>
-                <p className="text-secondary-foreground font-medium mt-1">
+                <h1 className="text-3xl italic font-normal tracking-tight text-white">{displayName}</h1>
+                <p className="text-white/70 font-light mt-1">
                   {contact.job_title}{contact.company && ` @ ${contact.company}`}
                 </p>
                 {contact.conference_name && (
@@ -472,7 +473,7 @@ export default function ContactDetailClient({ contact: initialContact }: { conta
                 Where did you meet?
               </Label>
               <Input
-                placeholder="e.g. iORGANBIO Summit, networking dinner…"
+                placeholder={`e.g. ${brand.exampleEvent}, networking dinner…`}
                 value={notes.where_met}
                 onChange={(e) => setNotes((p) => ({ ...p, where_met: e.target.value }))}
               />

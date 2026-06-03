@@ -33,7 +33,7 @@ export default function ContactCard({ contact }: { contact: Contact }) {
 
   return (
     <Link href={`/contacts/${contact.id}`} className="block group">
-      <Card className="cursor-pointer hover:border-magenta transition-colors min-h-[100px]">
+      <Card className="cursor-pointer hover:bg-white/[0.04] transition-colors min-h-[100px]">
         <CardContent className="p-4 flex items-center h-full">
           <div className="flex items-center space-x-4 flex-1 min-w-0">
             <div className="w-12 h-12 rounded-full bg-card-fill flex-shrink-0 flex items-center justify-center text-primary font-bold text-lg group-hover:bg-magenta/10 group-hover:text-magenta transition-colors">

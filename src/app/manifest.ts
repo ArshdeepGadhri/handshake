@@ -1,14 +1,15 @@
 import { MetadataRoute } from 'next';
+import { brand } from '@/lib/brand';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'iORGANBIO AI CRM',
-    short_name: 'iORGANBIO',
-    description: 'AI-powered conference networking CRM',
+    name: brand.appName,
+    short_name: brand.name,
+    description: brand.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#F8F3F8',
-    theme_color: '#4B2A4B',
+    background_color: '#000000',
+    theme_color: '#000000',
     icons: [
       {
         src: '/icon.svg',

@@ -3,11 +3,12 @@
 import { Button } from '@/components/ui/button';
 import { Download } from 'lucide-react';
 import { generateHubSpotCSV, triggerDownload } from '@/lib/export';
+import { brand } from '@/lib/brand';
 
 export default function ExportButton({ contacts }: { contacts: any[] }) {
   const handleExport = () => {
     const csvContent = generateHubSpotCSV(contacts);
-    triggerDownload(csvContent, 'iorganbio_contacts.csv');
+    triggerDownload(csvContent, `${brand.exportPrefix}_contacts.csv`);
   };
 
   return (

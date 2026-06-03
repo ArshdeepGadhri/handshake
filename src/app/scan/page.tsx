@@ -171,7 +171,7 @@ export default function ScanPage() {
               src={previewUrl!}
               alt="Card preview"
               fill
-              className="object-contain rounded-lg"
+              className="object-contain rounded-[12px]"
               unoptimized
             />
             <button
@@ -195,7 +195,7 @@ export default function ScanPage() {
       case 'success':
         return (
           <div className="flex flex-col items-center space-y-4 text-primary">
-            <CheckCircle2 className="w-12 h-12 text-green-500" />
+            <CheckCircle2 className="w-12 h-12 text-white" />
             <div className="space-y-1 text-center">
               <p className="font-semibold text-lg">{extractedName}</p>
               <p className="text-sm text-secondary-foreground">Contact saved! Redirecting…</p>
@@ -253,8 +253,8 @@ export default function ScanPage() {
         </div>
 
         <div className="flex flex-col space-y-1">
-          <h1 className="text-xl font-bold text-primary">Scan Contact</h1>
-          <p className="text-secondary-foreground text-xs">
+          <h1 className="text-3xl italic font-normal tracking-tight text-white">Scan Contact</h1>
+          <p className="text-white/60 text-sm font-light">
             Capture a business card or conference badge.
           </p>
         </div>
@@ -283,7 +283,7 @@ export default function ScanPage() {
             <>
               <Button
                 onClick={() => cameraInputRef.current?.click()}
-                className="w-full bg-magenta hover:bg-orchid text-white py-6 text-lg rounded-xl shadow-md transition-all active:scale-95"
+                className="w-full bg-white hover:bg-white/90 text-black py-6 text-lg rounded-full shadow-md transition-all active:scale-95"
               >
                 <Camera className="mr-2 w-5 h-5" />
                 Take Photo
@@ -291,7 +291,7 @@ export default function ScanPage() {
               <Button
                 variant="outline"
                 onClick={() => galleryInputRef.current?.click()}
-                className="w-full border-magenta text-primary hover:bg-surface-tinted py-6 text-lg rounded-xl transition-all"
+                className="w-full py-6 text-lg rounded-full transition-all"
               >
                 <ImageIcon className="mr-2 w-5 h-5" />
                 Upload from Gallery
@@ -304,14 +304,14 @@ export default function ScanPage() {
             <>
               <Button
                 onClick={handleExtract}
-                className="w-full bg-magenta hover:bg-orchid text-white py-6 text-lg rounded-xl shadow-md transition-all active:scale-95"
+                className="w-full bg-white hover:bg-white/90 text-black py-6 text-lg rounded-full shadow-md transition-all active:scale-95"
               >
                 Extract Contact Info
               </Button>
               <Button
                 variant="outline"
                 onClick={handleClear}
-                className="w-full border-magenta text-primary hover:bg-surface-tinted py-6 text-lg rounded-xl transition-all"
+                className="w-full py-6 text-lg rounded-full transition-all"
               >
                 Retake / Change Photo
               </Button>
@@ -322,7 +322,7 @@ export default function ScanPage() {
           {(isScanning || isCompressing) && (
             <Button
               disabled
-              className="w-full bg-magenta text-white py-6 text-lg rounded-xl shadow-md"
+              className="w-full bg-white text-black py-6 text-lg rounded-full shadow-md"
             >
               <Loader2 className="mr-2 w-5 h-5 animate-spin" />
               {isCompressing ? 'Optimizing…' : 'Extracting…'}
@@ -333,7 +333,7 @@ export default function ScanPage() {
           {isSuccess && (
             <Button
               disabled
-              className="w-full bg-green-600 text-white py-6 text-lg rounded-xl shadow-md"
+              className="w-full bg-white text-black py-6 text-lg rounded-full shadow-md"
             >
               <CheckCircle2 className="mr-2 w-5 h-5" />
               Saved! Redirecting…

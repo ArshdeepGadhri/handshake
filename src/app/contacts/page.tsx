@@ -110,14 +110,14 @@ export default async function ContactsPage({
 
   return (
     <AppLayout>
-      <div className="p-4 space-y-6 max-w-lg mx-auto pb-24">
-        <div className="flex flex-col space-y-2">
+      <div className="p-4 pt-6 space-y-6 max-w-lg mx-auto pb-28 animate-rise">
+        <div className="flex flex-col space-y-1">
           <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold text-primary">Your Contacts</h1>
+            <h1 className="text-4xl italic font-normal tracking-tight text-white">Your Contacts</h1>
             <ExportButton contacts={displayContacts} />
           </div>
-          <p className="text-secondary-foreground text-sm">
-            Manage your networks ({totalCount} total).
+          <p className="text-white/60 text-sm font-light">
+            Manage your network — {totalCount} total.
           </p>
         </div>
 

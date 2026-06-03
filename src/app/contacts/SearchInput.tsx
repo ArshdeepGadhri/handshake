@@ -26,10 +26,10 @@ export default function SearchInput() {
   return (
     <form onSubmit={handleSubmit} className="relative flex gap-2">
       <div className="relative flex-1">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           placeholder="AI Search: 'investors from Boston'..."
-          className="pl-9 pr-10 bg-card rounded-xl text-xs sm:text-base"
+          className="pl-10 pr-10 text-xs sm:text-base"
           value={value}
           onChange={(e) => setValue(e.target.value)}
         />
@@ -48,7 +48,7 @@ export default function SearchInput() {
           </button>
         )}
       </div>
-      <Button type="submit" variant="accent" size="icon" className="rounded-xl flex-shrink-0">
+      <Button type="submit" variant="default" size="icon" className="h-10 w-10 rounded-full flex-shrink-0">
         <ArrowRight className="w-4 h-4" />
       </Button>
     </form>

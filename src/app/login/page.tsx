@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { createClient } from '@/utils/supabase/client';
 import Image from 'next/image';
+import { brand } from '@/lib/brand';
 
 export default function LoginPage() {
   const handleGoogleLogin = async () => {
@@ -22,25 +23,29 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4 relative overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-magenta opacity-20 rounded-full blur-3xl" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-orchid opacity-20 rounded-full blur-3xl" />
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+      {/* Ambient glass glow */}
+      <div className="absolute top-[-15%] left-[-10%] w-[28rem] h-[28rem] bg-white opacity-[0.06] rounded-full blur-3xl" />
+      <div className="absolute bottom-[-15%] right-[-10%] w-[28rem] h-[28rem] bg-white opacity-[0.05] rounded-full blur-3xl" />
 
-      <div className="z-10 w-full max-w-md space-y-8 text-center">
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <Image
-            src="/Iorganbio-logo_big.png"
-            alt="iORGANBIO"
-            width={220}
-            height={80}
-            priority
-            className="drop-shadow-md"
-          />
-          <p className="text-secondary-foreground text-lg">AI-Powered Networking CRM</p>
+      <div className="z-10 w-full max-w-md space-y-8 text-center animate-rise">
+        <div className="flex flex-col items-center justify-center space-y-5">
+          <span className="flex items-center justify-center w-20 h-20 rounded-full liquid-glass-strong">
+            <Image
+              src={brand.logo}
+              alt={brand.name}
+              width={42}
+              height={42}
+              priority
+            />
+          </span>
+          <div className="space-y-1">
+            <h1 className="font-heading italic text-5xl tracking-tight text-white">{brand.name}</h1>
+            <p className="text-white/70 text-base font-light">{brand.tagline}</p>
+          </div>
         </div>
 
-        <Card className="border-t-4 border-t-magenta shadow-xl backdrop-blur-sm bg-card/90">
+        <Card className="shadow-xl">
           <CardHeader className="space-y-1 pb-4">
             <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
             <CardDescription className="text-base">
@@ -50,8 +55,7 @@ export default function LoginPage() {
           <CardContent>
             <Button
               onClick={handleGoogleLogin}
-              className="w-full bg-white hover:bg-surface-tinted text-primary border border-border py-6 text-base font-semibold flex items-center justify-center transition-all shadow-sm"
-              variant="outline"
+              className="w-full bg-white hover:bg-white/90 text-black py-6 text-base font-semibold flex items-center justify-center transition-all"
             >
               <svg className="w-5 h-5 mr-3" viewBox="0 0 24 24">
                 <path

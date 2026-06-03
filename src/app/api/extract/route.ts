@@ -31,8 +31,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // ── TODO: Replace this block with a real OCR / Vision API call ──────────
-    //
+
     //  Option A – OpenAI Vision (GPT-4o):
     const bytes = await imageFile.arrayBuffer();
     const base64 = Buffer.from(bytes).toString('base64');

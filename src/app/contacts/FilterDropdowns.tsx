@@ -47,8 +47,8 @@ export default function FilterDropdowns({ companies, conferences, tags }: Filter
         value={value || 'all'}
         onChange={(e) => handleFilterChange(paramKey, e.target.value)}
         className={cn(
-          "w-full pl-8 pr-8 py-2 text-xs font-semibold rounded-xl appearance-none bg-surface-tinted border border-border focus:outline-none focus:ring-1 focus:ring-magenta transition-all cursor-pointer",
-          value && value !== 'all' ? "text-magenta border-magenta bg-magenta/5" : "text-primary"
+          "w-full pl-8 pr-8 py-2.5 text-xs font-semibold rounded-full appearance-none bg-white/[0.04] backdrop-blur-md border border-border focus:outline-none focus:ring-1 focus:ring-ring transition-all cursor-pointer",
+          value && value !== 'all' ? "text-white border-white/40 bg-white/10" : "text-white/80"
         )}
       >
         <option value="all">{label}</option>

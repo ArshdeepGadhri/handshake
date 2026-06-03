@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { Home, ScanLine, Search, Settings, Users, LogOut } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { logOut } from '@/app/actions/auth';
+import { brand } from '@/lib/brand';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -38,43 +39,48 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-full flex flex-col bg-background">
-      {/* Top Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-primary shadow-sm">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between w-full">
-          <div className="flex items-center">
-            <Link href="/contacts">
+    <div className="min-h-full flex flex-col">
+      {/* Floating glass pill header */}
+      <header className="sticky top-0 z-50 w-full px-4 pt-3">
+        <div className="max-w-lg mx-auto liquid-glass rounded-full pl-2.5 pr-3 py-2 flex items-center justify-between w-full">
+          <Link href="/contacts" className="flex items-center gap-2.5">
+            <span className="flex items-center justify-center w-9 h-9 rounded-full liquid-glass-strong overflow-hidden">
               <Image
-                src="/Iorganbio-logo_big.png"
-                alt="iORGANBIO Handshake"
-                width={150}
-                height={36}
+                src={brand.logo}
+                alt={brand.name}
+                width={22}
+                height={22}
                 priority
               />
-            </Link>
-          </div>
-          <div className="flex items-center space-x-2 text-primary-foreground relative">
-            <Link
-              href="/profile"
-              className="w-8 h-8 rounded-full bg-card-fill/20 border border-primary-foreground/20 flex items-center justify-center text-sm font-bold hover:bg-card-fill/30 transition-colors"
-            >
-              {userInitial}
-            </Link>
-          </div>
+            </span>
+            <span className="font-heading italic text-lg tracking-tight text-white leading-none">
+              {brand.name}
+            </span>
+          </Link>
+          <Link
+            href="/profile"
+            className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+          >
+            {userInitial}
+          </Link>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto pb-20 max-w-lg mx-auto w-full">
+      <main className="flex-1 overflow-y-auto pb-24 max-w-lg mx-auto w-full">
         {children}
       </main>
 
-      {/* Bottom Navigation for Mobile - Simplified to only Scan */}
-      {pathname !== '/scan' && (
-        <nav className="fixed bottom-0 z-50 w-full border-t border-border bg-card pb-safe h-16">
+      {/* Floating scan action — only on the home (contacts) page */}
+      {pathname === '/contacts' && (
+        <nav className="fixed bottom-0 z-50 w-full pb-safe h-20 pointer-events-none">
           <div className="max-w-lg mx-auto flex items-center justify-center h-full">
-            <Link href="/scan" className="flex items-center justify-center w-14 h-14 md:w-28 md:h-28 bg-magenta rounded-full shadow-lg text-primary-foreground hover:bg-orchid transition-colors -mt-10 md:-mt-20">
-              <ScanLine className="w-7 h-7 md:w-14 md:h-14" />
+            <Link
+              href="/scan"
+              aria-label="Scan a contact"
+              className="pointer-events-auto flex items-center justify-center w-16 h-16 rounded-full liquid-glass-strong text-white hover:bg-white/10 transition-colors"
+            >
+              <ScanLine className="w-7 h-7" />
             </Link>
           </div>
         </nav>

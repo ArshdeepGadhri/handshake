@@ -106,9 +106,9 @@ export default function DigitalCardPage() {
           </Link>
         </div>
 
-        <div className="flex flex-col space-y-2">
-          <h1 className="text-2xl font-bold text-primary">Your Digital Card</h1>
-          <p className="text-secondary-foreground text-sm">Upload your own business card to share with others.</p>
+        <div className="flex flex-col space-y-1">
+          <h1 className="text-4xl italic font-normal tracking-tight text-white">Your Digital Card</h1>
+          <p className="text-white/60 text-sm font-light">Upload your own business card to share with others.</p>
         </div>
 
         <Card className="border-dashed border-2 border-border bg-surface-tinted/30 flex flex-col items-center justify-center text-center p-8 relative overflow-hidden min-h-[250px]">
@@ -118,7 +118,7 @@ export default function DigitalCardPage() {
                 src={previewUrl} 
                 alt="Business card preview" 
                 fill 
-                className="object-contain rounded-lg"
+                className="object-contain rounded-[12px]"
               />
               {!isUploading && !uploadSuccess && (
                 <button 
@@ -169,7 +169,7 @@ export default function DigitalCardPage() {
           <Button 
             onClick={handleUpload} 
             disabled={isUploading}
-            className="w-full bg-magenta hover:bg-orchid text-white py-6 text-lg rounded-xl shadow-md"
+            className="w-full bg-white hover:bg-white/90 text-black py-6 text-lg rounded-full shadow-md"
           >
             {isUploading ? (
               <>
@@ -186,11 +186,11 @@ export default function DigitalCardPage() {
         )}
 
         {uploadSuccess && (
-          <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
-            <CheckCircle2 className="w-8 h-8 text-green-500" />
-            <p className="font-bold text-green-600">Successfully Uploaded!</p>
-            <p className="text-xs text-green-700/70">Your digital business card is now saved to your profile.</p>
-            <Button variant="outline" className="mt-2 border-green-500/30 text-green-600 hover:bg-green-500/5" onClick={handleClear}>
+          <div className="liquid-glass rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
+            <CheckCircle2 className="w-8 h-8 text-white" />
+            <p className="font-semibold text-white">Successfully Uploaded!</p>
+            <p className="text-xs text-white/60">Your digital business card is now saved to your profile.</p>
+            <Button variant="outline" className="mt-2" onClick={handleClear}>
               Upload Another
             </Button>
           </div>

@@ -27,10 +27,10 @@ export default async function ProfilePage() {
 
   return (
     <AppLayout>
-      <div className="p-4 space-y-6 max-w-lg mx-auto">
-        <div className="flex flex-col space-y-2">
-          <h1 className="text-2xl font-bold text-primary">Your Profile</h1>
-          <p className="text-secondary-foreground text-sm">Manage your account and digital card.</p>
+      <div className="p-4 pt-6 space-y-6 max-w-lg mx-auto animate-rise">
+        <div className="flex flex-col space-y-1">
+          <h1 className="text-4xl italic font-normal tracking-tight text-white">Your Profile</h1>
+          <p className="text-white/60 text-sm font-light">Manage your account and digital card.</p>
         </div>
 
         {/* Digital Card Preview (if exists) */}
@@ -44,7 +44,7 @@ export default async function ProfilePage() {
                     src={profile.business_card_url}
                     alt="Your business card"
                     fill
-                    className="object-contain rounded-lg"
+                    className="object-contain rounded-[12px]"
                   />
                 </div>
               </CardContent>
@@ -63,7 +63,7 @@ export default async function ProfilePage() {
         {/* Menu Options */}
         <div className="space-y-3">
           <Link href="/profile/digital-card" className="block">
-            <Card className="hover:border-magenta transition-colors cursor-pointer group">
+            <Card className="hover:bg-white/[0.04] transition-colors cursor-pointer group">
               <CardContent className="p-4 flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div className="w-10 h-10 rounded-xl bg-surface-tinted flex items-center justify-center text-magenta">

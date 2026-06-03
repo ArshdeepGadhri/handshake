@@ -61,9 +61,9 @@ export default function ShareCardButton({ businessCardUrl, userEmail }: ShareCar
 
   return (
     <>
-      <Button 
+      <Button
         onClick={() => setIsOpen(true)}
-        className="w-full bg-magenta hover:bg-orchid text-white py-6 text-lg rounded-xl shadow-md transition-all active:scale-95"
+        className="w-full bg-white hover:bg-white/90 text-black py-6 text-lg rounded-full shadow-md transition-all active:scale-95"
       >
         <Share2 className="mr-2 w-5 h-5" />
         Share My Card
@@ -71,8 +71,8 @@ export default function ShareCardButton({ businessCardUrl, userEmail }: ShareCar
 
       {isOpen && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)}>
-          <div 
-            className="w-full max-w-lg bg-card rounded-t-3xl shadow-2xl animate-in slide-in-from-bottom duration-300 flex flex-col p-6 pb-12"
+          <div
+            className="w-full max-w-lg liquid-glass-strong rounded-t-3xl animate-in slide-in-from-bottom duration-300 flex flex-col p-6 pb-12"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-center mb-6">
@@ -87,34 +87,34 @@ export default function ShareCardButton({ businessCardUrl, userEmail }: ShareCar
             </div>
 
             <div className="grid grid-cols-1 gap-4">
-              <Button 
+              <Button
                 onClick={handleEmail}
                 variant="outline"
-                className="w-full py-8 text-lg flex flex-col h-auto gap-2 border-border hover:border-magenta hover:bg-surface-tinted"
+                className="w-full py-8 text-lg flex flex-col h-auto gap-2 rounded-2xl"
               >
-                <div className="w-10 h-10 rounded-full bg-magenta/10 flex items-center justify-center text-magenta">
+                <div className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-white">
                   <Mail className="w-6 h-6" />
                 </div>
                 <span>Send via Email</span>
               </Button>
 
-              <Button 
+              <Button
                 onClick={handleSMS}
                 variant="outline"
-                className="w-full py-8 text-lg flex flex-col h-auto gap-2 border-border hover:border-magenta hover:bg-surface-tinted"
+                className="w-full py-8 text-lg flex flex-col h-auto gap-2 rounded-2xl"
               >
-                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500">
+                <div className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-white">
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <span>Send via Text</span>
               </Button>
 
-              <Button 
+              <Button
                 onClick={handleCopy}
                 variant="outline"
-                className="w-full py-8 text-lg flex flex-col h-auto gap-2 border-border hover:border-magenta hover:bg-surface-tinted"
+                className="w-full py-8 text-lg flex flex-col h-auto gap-2 rounded-2xl"
               >
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${copied ? 'bg-green-500/10 text-green-500' : 'bg-orange-500/10 text-orange-500'}`}>
+                <div className="w-10 h-10 rounded-full liquid-glass flex items-center justify-center text-white transition-colors">
                   {copied ? <Check className="w-6 h-6" /> : <Copy className="w-6 h-6" />}
                 </div>
                 <span>{copied ? 'Copied!' : 'Copy Link'}</span>

@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Barlow, Instrument_Serif } from "next/font/google";
+import { brand } from "@/lib/brand";
+import SplashScreen from "@/components/shared/SplashScreen";
+import ShaderBackground from "@/components/shared/ShaderBackground";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const barlow = Barlow({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "iORGANBIO AI CRM",
-  description: "AI-powered conference networking CRM for effortless contact management.",
-  applicationName: "iORGANBIO",
+  title: brand.appName,
+  description: brand.description,
+  applicationName: brand.name,
   appleWebApp: {
-    title: "iORGANBIO",
+    title: brand.name,
     statusBarStyle: "default",
     capable: true,
   },
@@ -23,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#4B2A4B",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -38,9 +49,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} h-full antialiased font-sans`}
+      className={`${barlow.variable} ${instrumentSerif.variable} h-full antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ShaderBackground />
+        <SplashScreen />
+        {children}
+      </body>
     </html>
   );
 }
